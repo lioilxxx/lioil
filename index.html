@@ -1,6 +1,850 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
+<head><!DOCTYPE html>
+<html lang="zh-CN">
 <head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MC资源站 | Minecraft Resource Hub</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Noto+Sans+SC:wght@400;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --grass: #5d9e3a;
+      --dirt: #8B6340;
+      --stone: #7a7a7a;
+      --sky: #87CEEB;
+      --night: #0a0e1a;
+      --gold: #FFD700;
+      --diamond: #4ee3f5;
+      --emerald: #50c878;
+      --redstone: #e8290b;
+      --wood: #9c6b2e;
+      --sand: #e8d5a0;
+      --bg: #0d1117;
+      --card: #161b22;
+      --border: #30363d;
+      --text: #e6edf3;
+      --muted: #8b949e;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Noto Sans SC', sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* Pixel grid background */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(93,158,58,0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(93,158,58,0.03) 1px, transparent 1px);
+      background-size: 32px 32px;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* ── HEADER ── */
+    header {
+      position: relative;
+      z-index: 10;
+      padding: 0 2rem;
+      background: linear-gradient(180deg, #1a2332 0%, var(--bg) 100%);
+      border-bottom: 3px solid var(--grass);
+      box-shadow: 0 0 40px rgba(93,158,58,0.2);
+    }
+
+    .header-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1.2rem 0;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .logo-icon {
+      width: 48px;
+      height: 48px;
+      image-rendering: pixelated;
+      display: grid;
+      grid-template-columns: repeat(4,1fr);
+      grid-template-rows: repeat(4,1fr);
+      gap: 1px;
+      flex-shrink: 0;
+    }
+
+    .logo-icon span {
+      display: block;
+      border-radius: 1px;
+    }
+
+    .logo-text h1 {
+      font-family: 'Press Start 2P', monospace;
+      font-size: 1rem;
+      color: var(--grass);
+      text-shadow: 2px 2px 0 #2d5a1b, 0 0 20px rgba(93,158,58,0.5);
+      letter-spacing: 0.05em;
+      line-height: 1.4;
+    }
+
+    .logo-text p {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.65rem;
+      color: var(--muted);
+      margin-top: 2px;
+      letter-spacing: 0.1em;
+    }
+
+    nav {
+      display: flex;
+      gap: 0.3rem;
+      align-items: center;
+    }
+
+    .lang-toggle {
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.7rem;
+      padding: 0.4rem 0.8rem;
+      border-radius: 4px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .lang-toggle:hover, .lang-toggle.active {
+      border-color: var(--grass);
+      color: var(--grass);
+    }
+
+    /* ── HERO ── */
+    .hero {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+      padding: 5rem 2rem 4rem;
+      overflow: hidden;
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at 50% 0%, rgba(93,158,58,0.12) 0%, transparent 70%);
+    }
+
+    .hero-badge {
+      display: inline-block;
+      font-family: 'Press Start 2P', monospace;
+      font-size: 0.5rem;
+      background: rgba(93,158,58,0.15);
+      border: 1px solid var(--grass);
+      color: var(--grass);
+      padding: 0.4rem 1rem;
+      border-radius: 2px;
+      letter-spacing: 0.1em;
+      margin-bottom: 2rem;
+      animation: pulse 2s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+      0%,100% { box-shadow: 0 0 8px rgba(93,158,58,0.3); }
+      50% { box-shadow: 0 0 20px rgba(93,158,58,0.6); }
+    }
+
+    .hero h2 {
+      font-family: 'Press Start 2P', monospace;
+      font-size: clamp(1.2rem, 3vw, 2rem);
+      line-height: 1.8;
+      color: var(--text);
+      text-shadow: 3px 3px 0 rgba(0,0,0,0.5);
+      margin-bottom: 1rem;
+    }
+
+    .hero h2 .highlight {
+      color: var(--grass);
+      text-shadow: 3px 3px 0 #2d5a1b, 0 0 30px rgba(93,158,58,0.4);
+    }
+
+    .hero p {
+      color: var(--muted);
+      font-size: 1rem;
+      max-width: 500px;
+      margin: 0 auto 2.5rem;
+      line-height: 1.7;
+    }
+
+    .hero-stats {
+      display: flex;
+      gap: 2rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .stat {
+      text-align: center;
+    }
+
+    .stat-num {
+      font-family: 'Press Start 2P', monospace;
+      font-size: 1.4rem;
+      color: var(--diamond);
+      text-shadow: 0 0 20px rgba(78,227,245,0.4);
+    }
+
+    .stat-label {
+      font-size: 0.75rem;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    /* ── SEARCH ── */
+    .search-wrap {
+      max-width: 600px;
+      margin: 0 auto 3rem;
+      position: relative;
+    }
+
+    .search-wrap input {
+      width: 100%;
+      background: var(--card);
+      border: 2px solid var(--border);
+      border-radius: 6px;
+      padding: 0.9rem 1rem 0.9rem 3rem;
+      color: var(--text);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.9rem;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .search-wrap input:focus {
+      border-color: var(--grass);
+      box-shadow: 0 0 0 3px rgba(93,158,58,0.15);
+    }
+
+    .search-wrap input::placeholder { color: var(--muted); }
+
+    .search-icon {
+      position: absolute;
+      left: 1rem;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--muted);
+      font-size: 1rem;
+    }
+
+    /* ── CATEGORIES ── */
+    .section {
+      position: relative;
+      z-index: 1;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 2rem 2rem 4rem;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 2rem;
+    }
+
+    .section-title {
+      font-family: 'Press Start 2P', monospace;
+      font-size: 0.8rem;
+      color: var(--text);
+      letter-spacing: 0.05em;
+    }
+
+    .section-line {
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, var(--border), transparent);
+    }
+
+    /* Category tabs */
+    .tabs {
+      display: flex;
+      gap: 0.5rem;
+      margin-bottom: 2rem;
+      flex-wrap: wrap;
+    }
+
+    .tab {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.75rem;
+      padding: 0.5rem 1rem;
+      border-radius: 4px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--muted);
+      cursor: pointer;
+      transition: all 0.2s;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .tab:hover { border-color: var(--grass); color: var(--grass); }
+    .tab.active { border-color: var(--grass); color: var(--grass); background: rgba(93,158,58,0.1); }
+
+    /* Cards grid */
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 1rem;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1.4rem;
+      cursor: pointer;
+      transition: all 0.25s;
+      position: relative;
+      overflow: hidden;
+      text-decoration: none;
+      color: inherit;
+      display: block;
+      animation: fadeUp 0.4s ease both;
+    }
+
+    @keyframes fadeUp {
+      from { opacity:0; transform: translateY(16px); }
+      to   { opacity:1; transform: translateY(0); }
+    }
+
+    .card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      background: var(--accent, var(--grass));
+      opacity: 0;
+      transition: opacity 0.2s;
+    }
+
+    .card:hover {
+      border-color: var(--accent, var(--grass));
+      transform: translateY(-3px);
+      box-shadow: 0 8px 30px rgba(0,0,0,0.3);
+    }
+
+    .card:hover::before { opacity: 1; }
+
+    .card-icon {
+      font-size: 2rem;
+      margin-bottom: 0.8rem;
+      display: block;
+    }
+
+    .card-tag {
+      display: inline-block;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.6rem;
+      padding: 0.2rem 0.5rem;
+      border-radius: 3px;
+      background: rgba(93,158,58,0.15);
+      color: var(--grass);
+      border: 1px solid rgba(93,158,58,0.3);
+      margin-bottom: 0.6rem;
+    }
+
+    .card h3 {
+      font-size: 1rem;
+      font-weight: 700;
+      margin-bottom: 0.4rem;
+      color: var(--text);
+    }
+
+    .card .en-title {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.7rem;
+      color: var(--muted);
+      margin-bottom: 0.6rem;
+    }
+
+    .card p {
+      font-size: 0.85rem;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    .card-arrow {
+      position: absolute;
+      bottom: 1.2rem;
+      right: 1.2rem;
+      color: var(--muted);
+      font-size: 0.8rem;
+      transition: color 0.2s, transform 0.2s;
+    }
+
+    .card:hover .card-arrow {
+      color: var(--accent, var(--grass));
+      transform: translate(2px,-2px);
+    }
+
+    /* ── FEATURED BANNER ── */
+    .featured {
+      position: relative;
+      z-index: 1;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 2rem 4rem;
+    }
+
+    .featured-card {
+      background: linear-gradient(135deg, #1a2f1a 0%, #0d1a2a 100%);
+      border: 1px solid var(--grass);
+      border-radius: 12px;
+      padding: 2.5rem;
+      display: flex;
+      align-items: center;
+      gap: 2rem;
+      overflow: hidden;
+      position: relative;
+      box-shadow: 0 0 40px rgba(93,158,58,0.1);
+    }
+
+    .featured-card::after {
+      content: '⛏';
+      position: absolute;
+      right: 2rem;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 8rem;
+      opacity: 0.05;
+    }
+
+    .featured-badge {
+      font-family: 'Press Start 2P', monospace;
+      font-size: 0.5rem;
+      background: var(--gold);
+      color: #000;
+      padding: 0.3rem 0.7rem;
+      border-radius: 2px;
+      margin-bottom: 0.8rem;
+      display: inline-block;
+    }
+
+    .featured-card h3 {
+      font-family: 'Press Start 2P', monospace;
+      font-size: 0.9rem;
+      color: var(--text);
+      margin-bottom: 0.6rem;
+      line-height: 1.6;
+    }
+
+    .featured-card p {
+      color: var(--muted);
+      font-size: 0.9rem;
+      line-height: 1.7;
+      max-width: 500px;
+    }
+
+    .featured-btn {
+      display: inline-block;
+      margin-top: 1.2rem;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.75rem;
+      background: var(--grass);
+      color: #000;
+      padding: 0.6rem 1.4rem;
+      border-radius: 4px;
+      text-decoration: none;
+      font-weight: 700;
+      transition: all 0.2s;
+      cursor: pointer;
+      border: none;
+    }
+
+    .featured-btn:hover {
+      background: #6dbe44;
+      transform: translateY(-2px);
+      box-shadow: 0 4px 15px rgba(93,158,58,0.4);
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      position: relative;
+      z-index: 1;
+      border-top: 3px solid var(--grass);
+      padding: 2rem;
+      text-align: center;
+      background: linear-gradient(0deg, #1a2332 0%, var(--bg) 100%);
+    }
+
+    footer p {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.7rem;
+      color: var(--muted);
+      line-height: 2;
+    }
+
+    footer .grass-bar {
+      display: flex;
+      justify-content: center;
+      gap: 4px;
+      margin-bottom: 1rem;
+    }
+
+    footer .grass-block {
+      width: 16px;
+      height: 16px;
+      border-radius: 2px;
+      image-rendering: pixelated;
+    }
+
+    /* ── FLOATING PARTICLES ── */
+    .particles {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .particle {
+      position: absolute;
+      font-size: 1rem;
+      opacity: 0;
+      animation: float linear infinite;
+    }
+
+    @keyframes float {
+      0%   { opacity:0; transform: translateY(100vh) rotate(0deg); }
+      10%  { opacity: 0.4; }
+      90%  { opacity: 0.2; }
+      100% { opacity:0; transform: translateY(-10vh) rotate(360deg); }
+    }
+
+    /* hidden language */
+    [data-lang] { display: none; }
+    .lang-zh [data-lang="zh"] { display: block; }
+    .lang-zh [data-lang="zh"].inline { display: inline; }
+    .lang-en [data-lang="en"] { display: block; }
+    .lang-en [data-lang="en"].inline { display: inline; }
+
+    /* Responsive */
+    @media (max-width: 600px) {
+      .hero h2 { font-size: 0.9rem; }
+      .logo-text h1 { font-size: 0.7rem; }
+      .featured-card { flex-direction: column; }
+      nav { gap: 0.2rem; }
+    }
+  </style>
+</head>
+<body class="lang-zh">
+
+<!-- Floating particles -->
+<div class="particles" id="particles"></div>
+
+<!-- HEADER -->
+<header>
+  <div class="header-inner">
+    <div class="logo">
+      <div class="logo-icon">
+        <span style="background:#5d9e3a"></span>
+        <span style="background:#5d9e3a"></span>
+        <span style="background:#5d9e3a"></span>
+        <span style="background:#5d9e3a"></span>
+        <span style="background:#8B6340"></span>
+        <span style="background:#8B6340"></span>
+        <span style="background:#8B6340"></span>
+        <span style="background:#8B6340"></span>
+        <span style="background:#7a7a7a"></span>
+        <span style="background:#7a7a7a"></span>
+        <span style="background:#7a7a7a"></span>
+        <span style="background:#7a7a7a"></span>
+        <span style="background:#555"></span>
+        <span style="background:#555"></span>
+        <span style="background:#555"></span>
+        <span style="background:#555"></span>
+      </div>
+      <div class="logo-text">
+        <h1>MC 资源站</h1>
+        <p>MINECRAFT RESOURCE HUB</p>
+      </div>
+    </div>
+    <nav>
+      <button class="lang-toggle active" onclick="setLang('zh')">中文</button>
+      <button class="lang-toggle" onclick="setLang('en')">EN</button>
+    </nav>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-badge">✦ 我的世界玩家必备 · PLAYER'S TOOLKIT ✦</div>
+  <h2>
+    <span data-lang="zh" class="inline">探索最好的<br><span class="highlight">MC 资源</span></span>
+    <span data-lang="en" class="inline">Your Ultimate<br><span class="highlight">MC Resource</span> Hub</span>
+  </h2>
+  <p data-lang="zh">收录精选模组、材质包、种子与攻略，助你打造最棒的我的世界体验。</p>
+  <p data-lang="en">Curated mods, texture packs, seeds & guides to elevate your Minecraft experience.</p>
+
+  <div class="search-wrap">
+    <span class="search-icon">🔍</span>
+    <input type="text" id="searchInput"
+      placeholder="搜索资源... / Search resources..."
+      oninput="filterCards(this.value)" />
+  </div>
+
+  <div class="hero-stats">
+    <div class="stat">
+      <div class="stat-num">200+</div>
+      <div class="stat-label" data-lang="zh">精选资源</div>
+      <div class="stat-label" data-lang="en">Resources</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">4</div>
+      <div class="stat-label" data-lang="zh">资源分类</div>
+      <div class="stat-label" data-lang="en">Categories</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">每周</div>
+      <div class="stat-label" data-lang="zh">持续更新</div>
+      <div class="stat-label" data-lang="en">Updated Weekly</div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURED -->
+<section class="featured">
+  <div class="featured-card">
+    <div>
+      <div class="featured-badge">⭐ 本周精选 / FEATURED</div>
+      <h3 data-lang="zh">OptiFine + 光影包<br>终极安装指南</h3>
+      <h3 data-lang="en">OptiFine + Shaders<br>Ultimate Setup Guide</h3>
+      <p data-lang="zh">让你的我的世界画质提升10倍。从下载到配置，一步步教你搞定光影效果，适配所有主流版本。</p>
+      <p data-lang="en">Boost your Minecraft graphics 10x. Step-by-step guide from download to stunning shaders, supporting all major versions.</p>
+      <button class="featured-btn" data-lang="zh">查看教程 →</button>
+      <button class="featured-btn" data-lang="en">Read Guide →</button>
+    </div>
+  </div>
+</section>
+
+<!-- MAIN CONTENT -->
+<section class="section">
+  <div class="section-header">
+    <span class="section-title" data-lang="zh">📦 资源分类</span>
+    <span class="section-title" data-lang="en">📦 CATEGORIES</span>
+    <div class="section-line"></div>
+  </div>
+
+  <div class="tabs">
+    <button class="tab active" onclick="filterTab('all', this)">🌍 <span data-lang="zh" class="inline">全部</span><span data-lang="en" class="inline">All</span></button>
+    <button class="tab" onclick="filterTab('mod', this)">⚙️ <span data-lang="zh" class="inline">模组</span><span data-lang="en" class="inline">Mods</span></button>
+    <button class="tab" onclick="filterTab('texture', this)">🎨 <span data-lang="zh" class="inline">材质包</span><span data-lang="en" class="inline">Textures</span></button>
+    <button class="tab" onclick="filterTab('seed', this)">🌱 <span data-lang="zh" class="inline">种子</span><span data-lang="en" class="inline">Seeds</span></button>
+    <button class="tab" onclick="filterTab('guide', this)">📖 <span data-lang="zh" class="inline">攻略</span><span data-lang="en" class="inline">Guides</span></button>
+  </div>
+
+  <div class="cards" id="cardsGrid">
+
+    <!-- MOD CARDS -->
+    <a class="card" data-category="mod" href="https://www.curseforge.com/minecraft/mc-mods/jei" target="_blank" rel="noopener" style="--accent:#4ee3f5; animation-delay:0.05s">
+      <span class="card-icon">⚙️</span>
+      <span class="card-tag">MOD</span>
+      <h3 data-lang="zh">Just Enough Items (JEI)</h3>
+      <div class="en-title">Recipe Browser</div>
+      <p data-lang="zh">游戏内配方查询必备模组，快速查找任意物品的合成方式，新手必装。</p>
+      <p data-lang="en">Essential in-game recipe viewer. Instantly look up crafting recipes for any item. Must-have for all players.</p>
+      <span class="card-arrow">↗</span>
+    </a>
+
+    <a class="card" data-category="mod" href="https://www.curseforge.com/minecraft/mc-mods/biomes-o-plenty" target="_blank" rel="noopener" style="--accent:#4ee3f5; animation-delay:0.1s">
+      <span class="card-icon">🌍</span>
+      <span class="card-tag">MOD</span>
+      <h3 data-lang="zh">Biomes O' Plenty</h3>
+      <div class="en-title">World Expansion</div>
+      <p data-lang="zh">新增80+全新生物群系，让你的世界更加丰富多彩，每次探险都有新发现。</p>
+      <p data-lang="en">Adds 80+ new biomes to your world. More diversity, more exploration, more adventure.</p>
+      <span class="card-arrow">↗</span>
+    </a>
+
+    <a class="card" data-category="mod" href="https://www.curseforge.com/minecraft/mc-mods/create" target="_blank" rel="noopener" style="--accent:#4ee3f5; animation-delay:0.15s">
+      <span class="card-icon">🔧</span>
+      <span class="card-tag">MOD</span>
+      <h3 data-lang="zh">Create</h3>
+      <div class="en-title">Mechanical Engineering</div>
+      <p data-lang="zh">机械与自动化模组神作，用齿轮和传送带打造属于你的工业王国。</p>
+      <p data-lang="en">Mechanical & automation masterpiece. Build your industrial empire with gears, belts and contraptions.</p>
+      <span class="card-arrow">↗</span>
+    </a>
+
+    <!-- TEXTURE CARDS -->
+    <a class="card" data-category="texture" href="https://faithfulpack.net" target="_blank" rel="noopener" style="--accent:#FFD700; animation-delay:0.2s">
+      <span class="card-icon">🎨</span>
+      <span class="card-tag">材质包</span>
+      <h3 data-lang="zh">Faithful 64x</h3>
+      <div class="en-title">HD Texture Pack</div>
+      <p data-lang="zh">在保留原版风格的基础上将分辨率提升4倍，清晰细腻，无违和感。</p>
+      <p data-lang="en">Quadruple resolution while keeping vanilla Minecraft's iconic look. Crisp without breaking the aesthetic.</p>
+      <span class="card-arrow">↗</span>
+    </a>
+
+    <a class="card" data-category="texture" href="https://www.curseforge.com/minecraft/texture-packs/mizunos-16-craft" target="_blank" rel="noopener" style="--accent:#FFD700; animation-delay:0.25s">
+      <span class="card-icon">🌸</span>
+      <span class="card-tag">材质包</span>
+      <h3 data-lang="zh">Mizuno's 16 Craft</h3>
+      <div class="en-title">Anime Style Pack</div>
+      <p data-lang="zh">日式动漫风格材质包，颜色清新柔和，非常适合建造温馨小屋和日系风格建筑。</p>
+      <p data-lang="en">Japanese anime-inspired textures with soft, pastel colors. Perfect for cozy builds and Japanese-style architecture.</p>
+      <span class="card-arrow">↗</span>
+    </a>
+
+    <a class="card" data-category="texture" href="https://www.planetminecraft.com/texture-pack/realistico/" target="_blank" rel="noopener" style="--accent:#FFD700; animation-delay:0.3s">
+      <span class="card-icon">💎</span>
+      <span class="card-tag">材质包</span>
+      <h3 data-lang="zh">Realistico</h3>
+      <div class="en-title">Ultra Realistic Pack</div>
+      <p data-lang="zh">极致写实风格材质，配合光影使用效果惊艳，让我的世界变身真实世界。</p>
+      <p data-lang="en">Hyper-realistic textures. Combined with shaders, transforms Minecraft into a stunningly realistic world.</p>
+      <span class="card-arrow">↗</span>
+    </a>
+
+    <!-- SEED CARDS -->
+    <a class="card" data-category="seed" href="https://minecraftseeds.co/island-survival-seeds/" target="_blank" rel="noopener" style="--accent:#50c878; animation-delay:0.35s">
+      <span class="card-icon">🌱</span>
+      <span class="card-tag">种子</span>
+      <h3 data-lang="zh">极限岛屿生存</h3>
+      <div class="en-title">Extreme Island Survival</div>
+      <p data-lang="zh">出生点是一座孤独小岛，资源匮乏，考验你的极限生存能力。</p>
+      <p data-lang="en">Spawn on a tiny isolated island with minimal resources. The ultimate survival challenge awaits.</p>
+      <span class="card-arrow">↗</span>
+    </a>
+
+    <a class="card" data-category="seed" href="https://minecraftseeds.co/mountain-seeds/" target="_blank" rel="noopener" style="--accent:#50c878; animation-delay:0.4s">
+      <span class="card-icon">🏔️</span>
+      <span class="card-tag">种子</span>
+      <h3 data-lang="zh">壮观山脉大陆</h3>
+      <div class="en-title">Epic Mountain Terrain</div>
+      <p data-lang="zh">连绵不断的巨型山脉，配合峡谷与瀑布，是建筑党和探险党的天堂。</p>
+      <p data-lang="en">Massive connected mountain ranges with canyons and waterfalls. Paradise for builders and explorers alike.</p>
+      <span class="card-arrow">↗</span>
+    </a>
+
+    <a class="card" data-category="seed" href="https://minecraftseeds.co/village-seeds/" target="_blank" rel="noopener" style="--accent:#50c878; animation-delay:0.45s">
+      <span class="card-icon">🌴</span>
+      <span class="card-tag">种子</span>
+      <h3 data-lang="zh">出生点村庄宝藏</h3>
+      <div class="en-title">Spawn Village Treasure</div>
+      <p data-lang="zh">出生即有村庄，附近有沙漠神殿和要塞，开局直接起飞！</p>
+      <p data-lang="en">Spawn next to a village with a desert temple and stronghold nearby. Perfect for a fast-start run.</p>
+      <span class="card-arrow">↗</span>
+    </a>
+
+    <!-- GUIDE CARDS -->
+    <a class="card" data-category="guide" href="https://zh.minecraft.wiki/w/%E7%BA%A2%E7%9F%B3" target="_blank" rel="noopener" style="--accent:#e8290b; animation-delay:0.5s">
+      <span class="card-icon">📖</span>
+      <span class="card-tag">攻略</span>
+      <h3 data-lang="zh">红石入门完全指南</h3>
+      <div class="en-title">Redstone Beginner's Guide</div>
+      <p data-lang="zh">从基础门电路到自动农场，手把手教你玩转红石，成为电路大师。</p>
+      <p data-lang="en">From basic logic gates to automatic farms. Master redstone step by step and become a circuit wizard.</p>
+      <span class="card-arrow">↗</span>
+    </a>
+
+    <a class="card" data-category="guide" href="https://www.planetminecraft.com/forums/minecraft/building/" target="_blank" rel="noopener" style="--accent:#e8290b; animation-delay:0.55s">
+      <span class="card-icon">🏗️</span>
+      <span class="card-tag">攻略</span>
+      <h3 data-lang="zh">建筑美化技巧大全</h3>
+      <div class="en-title">Building & Decoration Tips</div>
+      <p data-lang="zh">让你的建筑从豆腐块进化为艺术品，配色、轮廓、细节一次学会。</p>
+      <p data-lang="en">Transform your blocky houses into architectural masterpieces. Color theory, silhouettes and detailing tips.</p>
+      <span class="card-arrow">↗</span>
+    </a>
+
+    <a class="card" data-category="guide" href="https://zh.minecraft.wiki/w/%E6%9C%AB%E5%BD%B1%E9%BE%99" target="_blank" rel="noopener" style="--accent:#e8290b; animation-delay:0.6s">
+      <span class="card-icon">⚔️</span>
+      <span class="card-tag">攻略</span>
+      <h3 data-lang="zh">速通打龙终极攻略</h3>
+      <div class="en-title">Dragon Speedrun Guide</div>
+      <p data-lang="zh">最优路线规划，从出生到击败末影龙，教你如何在最短时间通关。</p>
+      <p data-lang="en">Optimal route planning from spawn to Ender Dragon. Learn how to beat the game in record time.</p>
+      <span class="card-arrow">↗</span>
+    </a>
+
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="grass-bar">
+    <div class="grass-block" style="background:#5d9e3a"></div>
+    <div class="grass-block" style="background:#8B6340"></div>
+    <div class="grass-block" style="background:#7a7a7a"></div>
+    <div class="grass-block" style="background:#5d9e3a"></div>
+    <div class="grass-block" style="background:#5d9e3a"></div>
+    <div class="grass-block" style="background:#8B6340"></div>
+    <div class="grass-block" style="background:#7a7a7a"></div>
+    <div class="grass-block" style="background:#5d9e3a"></div>
+  </div>
+  <p>MC资源站 · Minecraft Resource Hub</p>
+  <p style="margin-top:0.3rem">每周更新 · Updated Weekly &nbsp;|&nbsp; 为玩家而建 · Built for Players</p>
+</footer>
+
+<script>
+  // ── Language toggle ──
+  function setLang(lang) {
+    document.body.className = 'lang-' + lang;
+    document.querySelectorAll('.lang-toggle').forEach(b => b.classList.remove('active'));
+    event.target.classList.add('active');
+  }
+
+  // ── Tab filter ──
+  function filterTab(cat, btn) {
+    document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+    btn.classList.add('active');
+    document.querySelectorAll('.card').forEach(card => {
+      const show = cat === 'all' || card.dataset.category === cat;
+      card.style.display = show ? 'block' : 'none';
+    });
+  }
+
+  // ── Search filter ──
+  function filterCards(q) {
+    const query = q.trim().toLowerCase();
+    document.querySelectorAll('.card').forEach(card => {
+      const allText = card.textContent.toLowerCase();
+      card.style.display = (!query || allText.includes(query)) ? 'block' : 'none';
+    });
+  }
+
+  // ── Floating particles ──
+  const emojis = ['⛏','🌿','💎','🟫','🌱','⚙️','🔥','❄️','🌙','⭐'];
+  const container = document.getElementById('particles');
+  for (let i = 0; i < 15; i++) {
+    const p = document.createElement('div');
+    p.className = 'particle';
+    p.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+    p.style.left = Math.random() * 100 + 'vw';
+    p.style.animationDuration = (12 + Math.random() * 20) + 's';
+    p.style.animationDelay = (Math.random() * 15) + 's';
+    p.style.fontSize = (0.6 + Math.random() * 0.8) + 'rem';
+    container.appendChild(p);
+  }
+</script>
+</body>
+</html>
+
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>MC资源站 | Minecraft Resource Hub</title>
